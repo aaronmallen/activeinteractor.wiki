@@ -120,7 +120,7 @@ class SendThankYou < ActiveInteractor::Base
   end
 end
 
-class PlaceOrder < ActiveInteractor::Organizer
+class PlaceOrder < ActiveInteractor::Organizer::Base
 
   organize :create_order, :charge_card, :send_thank_you
 end
@@ -157,7 +157,7 @@ Each [interactor] may change that [context] before it's passed along to the next
 We can also add conditional statements to our [organizer] by passing a block to the [.organize] method:
 
 ```ruby
-class PlaceOrder < ActiveInteractor::Organizer
+class PlaceOrder < ActiveInteractor::Organizer::Base
   organize do
     add :create_order, if :user_registered?
     add :charge_card, if: -> { context.order }
@@ -199,7 +199,7 @@ class LogNewUserCreation < ActiveInteractor::Base
   end
 end
 
-class CreateUser < ActiveInteractor::Organizer
+class CreateUser < ActiveInteractor::Organizer::Base
   perform_in_parallel
   organize :create_new_user, :log_new_user_creation
 end

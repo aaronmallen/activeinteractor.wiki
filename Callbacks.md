@@ -222,7 +222,7 @@ class MyInteractor2 < ActiveInteractor::Base
   end
 end
 
-class MyOrganizer < ActiveInteractor::Organizer
+class MyOrganizer < ActiveInteractor::Organizer::Base
   before_each_perform :print_start
 
   organized MyInteractor1, MyInteractor2
@@ -260,7 +260,7 @@ class MyInteractor2 < ActiveInteractor::Base
   end
 end
 
-class MyOrganizer < ActiveInteractor::Organizer
+class MyOrganizer < ActiveInteractor::Organizer::Base
   around_each_perform :print_time
 
   organized MyInteractor1, MyInteractor2
@@ -300,7 +300,7 @@ class MyInteractor2 < ActiveInteractor::Base
   end
 end
 
-class MyOrganizer < ActiveInteractor::Organizer
+class MyOrganizer < ActiveInteractor::Organizer::Base
   after_each_perform :print_done
 
   organized MyInteractor1, MyInteractor2
