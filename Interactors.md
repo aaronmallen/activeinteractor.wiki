@@ -1,4 +1,4 @@
-Most of the time, your application will use its [interactors][interactors] from its controllers. The following
+Most of the time, your application will use its [interactors][interactor] from its controllers. The following
 controller:
 
 ```ruby
