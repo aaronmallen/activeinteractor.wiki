@@ -154,7 +154,8 @@ Each [interactor] may change that [context] before it's passed along to the next
 
 #### Organizing Interactors Conditionally
 
-We can also add conditional statements to our [organizer] by passing a block to the [.organize] method:
+We can also add conditional statements to our [organizer] by passing a block to the [.organize] method with the `:if`
+or `:unless` keys:
 
 ```ruby
 class PlaceOrder < ActiveInteractor::Organizer::Base
@@ -168,6 +169,27 @@ class PlaceOrder < ActiveInteractor::Organizer::Base
 
   def user_registered?
     context.user&.registered?
+  end
+end
+```
+
+#### Organized Interactor Callbacks
+
+We can also add inline callback actions to our [organizer] by passing a block to the [.organize] method with the
+`:before` or `:after` keys:
+
+```ruby
+class PlaceOrder < ActiveInteractor::Organizer::Base
+  organize do
+    add :create_order, before: -> { puts context.order }, after: :print_order_id
+    add :charge_card
+    add :send_thank_you
+  end
+
+  private
+
+  def print_order_id
+    puts context.order.id
   end
 end
 ```
